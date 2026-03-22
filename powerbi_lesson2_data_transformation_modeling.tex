@@ -1,0 +1,850 @@
+% ============================================================
+% Power BI Lesson 2: Data Transformation and Modeling
+% Template AIO2025
+% ============================================================
+\documentclass[12pt]{article}
+
+% --- Core Vietnamese support ---
+\usepackage[utf8]{vietnam}
+\usepackage[vietnamese=nohyphenation]{hyphsubst}
+\usepackage[vietnamese]{babel}
+
+% --- Typography & Layout ---
+\usepackage[table,dvipsnames]{xcolor}
+\usepackage{booktabs}
+\usepackage{ragged2e}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{float}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{adjustbox}
+\usepackage{multicol}
+\usepackage[inline,shortlabels]{enumitem}
+\usepackage{forest}
+\usepackage{setspace}
+\usepackage{longtable}
+\usepackage{bm}
+\usepackage[inkscapelatex=false]{svg}
+\usepackage{titling}
+\usepackage{tabularx}
+\usepackage{makecell}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathrsfs}
+\usepackage{hyperref}
+\usepackage{xparse}
+\usepackage[most]{tcolorbox}
+
+% --- Biblatex ---
+\usepackage[
+    backend=bibtex,
+    style=ieee,
+    maxnames=1,
+    minnames=1,
+    uniquelist=false,
+    hyperref=false
+]{biblatex}
+\addbibresource{references.bib}
+\DefineBibliographyStrings{english}{
+  andothers = {et\addabbrvspace al\adddot}
+}
+\AtBeginBibliography{\selectlanguage{english}}
+\AtBeginDocument{\renewcommand\refname{}}
+
+% --- Appendix ---
+\usepackage[toc,page]{appendix}
+\renewcommand{\appendixtocname}{Phụ lục}
+\renewcommand{\appendixpagename}{Phụ lục}
+
+% --- Extra packages ---
+\usepackage{xurl}
+\usepackage{framed}
+\usepackage{fancyhdr}
+\usepackage{listings}
+\usepackage{tvietlistings}
+\usepackage{epigraph}
+\usepackage{titlesec}
+\PassOptionsToPackage{vietnamese.licr}{babel}
+\usepackage{fontawesome5}
+\usepackage{vipythonhighlight}
+
+% --- Page layout ---
+\setlength{\headheight}{14.5pt}
+\setlength{\topmargin}{-.5in}
+\setlength{\textheight}{9.25in}
+\setlength{\oddsidemargin}{-0.1in}
+\setlength{\textwidth}{6.8in}
+
+% --- TOC ---
+\usepackage{tocloft}
+\renewcommand{\cfttoctitlefont}{\Huge\bfseries}
+\setlength{\cftaftertoctitleskip}{2em}
+\setlength{\cftbeforesubsecskip}{7pt}
+\renewcommand{\cftsecleader}{\cftdotfill{\cftdotsep}}
+\setlength{\cftsecnumwidth}{3em}
+\renewcommand{\cftsecaftersnum}{\quad}
+\renewcommand{\cftsubsecleader}{\cftdotfill{\cftdotsep}}
+\setlength{\cftsubsecnumwidth}{4em}
+\renewcommand{\cftsubsecaftersnum}{\quad}
+\renewcommand{\cftsubsubsecleader}{\cftdotfill{\cftdotsep}}
+\setlength{\cftsubsubsecnumwidth}{5em}
+\renewcommand{\cftsubsubsecaftersnum}{\quad}
+
+% ============================================================
+% Colors
+% ============================================================
+\definecolor{aivnGreen}{RGB}{52,79,30}
+\definecolor{captiongray}{gray}{0.15}
+\definecolor{captionbg}{RGB}{250,250,250}
+\definecolor{codebackground}{RGB}{250, 250, 250}
+\definecolor{codecomment}{RGB}{34, 139, 34}
+\definecolor{codekeyword}{RGB}{0, 0, 255}
+\definecolor{codestring}{RGB}{255, 0, 0}
+\definecolor{codeidentifier}{RGB}{0, 0, 0}
+\definecolor{codelinenumbers}{RGB}{90, 90, 90}
+\definecolor{codegreen}{rgb}{0,0.6,0}
+\definecolor{codegray}{rgb}{0.5,0.5,0.5}
+\definecolor{codepurple}{rgb}{0.58,0,0.82}
+\definecolor{backcolour}{rgb}{0.95,0.95,0.92}
+
+% ============================================================
+% Section numbering
+% ============================================================
+\renewcommand{\thesection}{\Roman{section}.}
+\renewcommand{\thesubsection}{\thesection\arabic{subsection}.}
+\renewcommand{\thesubsubsection}{\thesubsection\arabic{subsubsection}.}
+\titleformat{\section}{\normalfont\Huge\bfseries}{\thesection}{1em}{}
+\titleformat{\subsection}{\normalfont\Large\bfseries}{\thesubsection}{1em}{}
+\titleformat{\subsubsection}{\normalfont\normalsize\bfseries}{\thesubsubsection}{1em}{}
+
+% ============================================================
+% Box definitions
+% ============================================================
+\newtcolorbox{captionbelowboxaivn}{
+    colback=aivnGreen, colframe=aivnGreen, boxrule=0pt, arc=4pt,
+    left=4pt, right=4pt, top=2pt, bottom=2pt, width=\linewidth,
+    boxsep=4pt, halign=center, fontupper=\color{white}
+}
+\newtcolorbox{figurecardcaptionaivn}{
+  colback=aivnGreen, colframe=aivnGreen, boxrule=0pt, arc=2pt,
+  top=3pt, bottom=3pt, left=10pt, right=10pt, width=\linewidth,
+  fontupper=\small\fontsize{11pt}{13pt}\selectfont\color{white}
+}
+\newtcolorbox{figurecaptionmodern}{
+  colback=captionbg, colframe=aivnGreen, boxrule=1.5pt, bottomrule=2pt,
+  toptitle=0pt, bottomtitle=0pt,
+  left=6pt, right=6pt, top=4pt, bottom=2pt, width=\linewidth,
+  fontupper=\small\fontsize{11pt}{13pt}\selectfont\color{black}, halign=center
+}
+\newcounter{hinh}
+\newcommand{\capfig}[1]{%
+  \refstepcounter{hinh}%
+  Hình~\thehinh:~#1
+}
+
+\newtcolorbox{aivncodebox}[1][]{%
+  enhanced, colback=gray!10, colframe=aivnGreen,
+  coltitle=white, colbacktitle=aivnGreen,
+  title=#1, fonttitle=\bfseries\sffamily,
+  listing only, breakable, listing engine=listings,
+  listing options={
+    basicstyle=\ttfamily\footnotesize,
+    commentstyle=\color{ForestGreen},
+    keywordstyle=\color{blue},
+    stringstyle=\color{red!70!black},
+    numbers=left, numberstyle=\tiny\color{gray},
+    numbersep=5pt, breaklines=true,
+    showstringspaces=false,
+    xleftmargin=1.5em, framexleftmargin=1.5em
+  }
+}
+
+\newtcolorbox{conceptbox}[2][]{
+    enhanced, colback=green!6!white, colframe=aivnGreen, boxrule=1pt, arc=4pt,
+    fonttitle=\bfseries, attach boxed title to top left={yshift=-2mm, xshift=3mm},
+    colbacktitle=aivnGreen, coltitle=white, title=#2, #1
+}
+\newtcolorbox{guidelinebox}[2][]{
+    enhanced, colback=yellow!10!white, colframe=orange!90!black, boxrule=1pt, arc=4pt,
+    fonttitle=\bfseries, attach boxed title to top left={yshift=-2mm, xshift=3mm},
+    colbacktitle=orange!90!black, coltitle=white,
+    title=\faLightbulb\hspace{1mm} #2, #1
+}
+\newtcolorbox{notebox}[1][]{
+  enhanced, colback=yellow!10, colframe=orange!80, boxrule=1pt,
+  arc=4pt, fontupper=\small, attach boxed title to top left={yshift=-2mm, xshift=3mm},
+  colbacktitle=orange!80, coltitle=white, fonttitle=\bfseries,
+  title=\faInfoCircle~\textbf{Lưu ý}, #1
+}
+
+% --- Listings style ---
+\lstdefinestyle{mystyle}{
+    backgroundcolor=\color{codebackground},
+    commentstyle=\color{codecomment},
+    keywordstyle=\color{codekeyword},
+    stringstyle=\color{codestring},
+    identifierstyle=\color{codeidentifier},
+    basicstyle=\ttfamily\footnotesize,
+    breakatwhitespace=false, breaklines=true, captionpos=b,
+    keepspaces=true, numbers=left,
+    numberstyle=\tiny\color{codelinenumbers},
+    numbersep=5pt, showspaces=false,
+    showstringspaces=false, showtabs=false, tabsize=2
+}
+\lstset{style=mystyle}
+
+% DAX language for listings
+\lstdefinelanguage{DAX}{
+  morekeywords={CALCULATE,SUM,AVERAGE,COUNT,COUNTROWS,MIN,MAX,
+    DISTINCTCOUNT,SUMX,AVERAGEX,COUNTX,MINX,MAXX,
+    IF,DIVIDE,VAR,RETURN,YEAR,MONTH,QUARTER,FORMAT,
+    CALENDARAUTO,USERELATIONSHIP,FILTER},
+  sensitive=false,
+  morecomment=[l]{//},
+  morecomment=[s]{/*}{*/},
+  morestring=[b]",
+}
+
+% M language for listings
+\lstdefinelanguage{M}{
+  morekeywords={Table,SelectRows,each,true,false,null,let,in,
+    Text,Contains,Comparer,OrdinalIgnoreCase,
+    Table.ReorderColumns,Table.Profile,Table.ColumnNames,
+    List.InsertRange,Text.Trim},
+  sensitive=true,
+  morecomment=[l]{//},
+  morestring=[b]",
+}
+
+% ============================================================
+% Title / Author / Header
+% ============================================================
+\setlength{\droptitle}{-8em}
+\pretitle{%
+    \begin{flushleft}
+        \includegraphics[height=2.0cm]{Figures/logo.pdf}\par
+    \end{flushleft}
+}
+\posttitle{}
+
+\title{%
+  \begin{center}
+        \Large {AI VIET NAM -- AI COURSE 2025}\\[.5ex]
+        \Huge \textbf{Power BI -- Bài 2: Data Transformation and Modeling}\\[.5ex]
+  \end{center}
+}
+
+\posttitle{
+    \author{
+        \begin{minipage}{\textwidth}
+        \centering
+        {
+          Nguyễn~N.~P.
+        }\\
+      \end{minipage}
+    }
+}
+\date{}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\href{https://www.facebook.com/aivietnam.edu.vn}{\textcolor{aivnGreen}{\bfseries AI VIET NAM (AIO2025)}}}
+\rhead{\href{https://aivietnam.edu.vn/}{\textcolor{aivnGreen}{\bfseries aivietnam.edu.vn}}}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{1.0pt}
+\renewcommand{\headrule}{{\color{aivnGreen}\hrule width\headwidth height\headrulewidth \vskip-\headrulewidth}}
+
+\hypersetup{
+    colorlinks=true, linkcolor=black, filecolor=magenta,
+    citecolor=black, urlcolor=black,
+    pdftitle={Power BI Lesson 2}, pdfpagemode=FullScreen,
+}
+
+% ============================================================
+% DOCUMENT
+% ============================================================
+\begin{document}
+\maketitle
+\vspace{-3.5em}
+
+% ============================================================
+\section{Giới thiệu}
+\label{section:intro}
+
+\noindent
+Ở Lesson 1, chúng ta đã biết cách kết nối và import dữ liệu vào Power BI. Nhưng thực tế, dữ liệu khi vừa import vào hiếm khi ``sạch'' và sẵn sàng phân tích ngay.
+
+\noindent
+Hãy tưởng tượng bạn nhận file Excel từ phòng kinh doanh. Cột ``Thành phố'' có khi ghi ``Hà Nội'', có khi ``Ha Noi'', thậm chí ``HN''. Tất cả đều chỉ cùng một thành phố. Cột giá bán lẽ ra phải là số, nhưng bị nhận thành text vì ai đó nhập sai. Phân tích trên dữ liệu ``bẩn'' như vậy, kết quả sẽ hoàn toàn sai lệch.
+
+\noindent
+Lesson 2 sẽ giúp chúng ta giải quyết vấn đề này qua \textbf{4 bước cốt lõi}:
+
+\begin{enumerate}
+    \item \textbf{Làm sạch dữ liệu} bằng Power Query: chuẩn hóa text, xóa dòng thừa, sửa data type
+    \item \textbf{Tổ chức dữ liệu} theo Star Schema: tách thành Fact table và Dimension table
+    \item \textbf{Kết nối các bảng} bằng Relationships, để dữ liệu ``nói chuyện'' với nhau
+    \item \textbf{Tạo phép tính} bằng DAX: viết các measure cơ bản như Total Sales
+\end{enumerate}
+
+\noindent
+Bốn bước này tạo thành một \textbf{pipeline hoàn chỉnh}, đưa dữ liệu từ trạng thái thô sơ ban đầu đến một data model gọn gàng, sẵn sàng cho visualization:
+
+\begin{figure}[H]
+\centering
+\begin{tcolorbox}[colback=gray!5, colframe=aivnGreen, boxrule=1pt, arc=4pt, width=0.7\linewidth]
+\centering\ttfamily\small
+Raw Data (Excel, CSV...)\\
+$\downarrow$\\
+Power Query: Làm sạch + Chuẩn hóa\\
+$\downarrow$\\
+Star Schema: Tổ chức Fact + Dimension\\
+$\downarrow$\\
+Relationships: Kết nối các bảng\\
+$\downarrow$\\
+DAX Measures: Tạo phép tính\\
+$\downarrow$\\
+Data Model sẵn sàng $\rightarrow$ Report \& Dashboard
+\end{tcolorbox}
+\begin{figurecaptionmodern}
+    \capfig{Pipeline xử lý dữ liệu trong Power BI, từ raw data đến data model hoàn chỉnh.}
+    \label{fig:pipeline}
+\end{figurecaptionmodern}
+\end{figure}
+
+\noindent
+Trong suốt bài viết, chúng ta sẽ dùng chung một \textbf{dataset bán hàng mẫu} gồm các bảng: \texttt{Fact\_Sales} (dữ liệu giao dịch), \texttt{Dim\_Product} (thông tin sản phẩm), \texttt{Dim\_Customer} (thông tin khách hàng), và \texttt{Dim\_Date} (bảng ngày tháng). Mỗi bước thực hành đều áp dụng trực tiếp lên dataset này, giúp các bạn thấy rõ kết quả từng giai đoạn.
+
+% MỤC LỤC
+\newpage
+\setcounter{tocdepth}{2}
+\tableofcontents
+\thispagestyle{fancy}
+
+% ============================================================
+\newpage
+\section{Data Cleaning với Power Query}
+\label{section:power-query}
+
+\subsection{Power Query Editor, ``Nhà bếp'' chuẩn bị dữ liệu}
+
+\noindent
+Trước khi phân tích, dữ liệu cần được ``nấu nướng'': làm sạch, cắt gọt, định hình lại cho phù hợp. Công cụ chuyên dụng cho việc này trong Power BI chính là \textbf{Power Query Editor}. Chúng ta có thể mở Power Query Editor bằng cách vào \textbf{Home $\rightarrow$ Transform Data}.
+
+\noindent
+Giao diện Power Query Editor gồm 4 khu vực chính:
+
+\begin{itemize}
+    \item \textbf{Ribbon (thanh công cụ trên cùng):} Chứa các tab Home, Transform, Add Column. Đây là nơi tập trung hầu hết các thao tác biến đổi dữ liệu.
+    \item \textbf{Queries Pane (bên trái):} Danh sách tất cả các bảng (query) đang được xử lý.
+    \item \textbf{Data Preview (giữa):} Hiển thị dữ liệu hiện tại của bảng đang chọn. Đây là nơi chúng ta xem kết quả sau mỗi bước transform.
+    \item \textbf{Query Settings (bên phải):} Quan trọng nhất là phần \textbf{Applied Steps} (Các bước đã áp dụng), ghi lại toàn bộ lịch sử các bước biến đổi. Mỗi step tương ứng với một công thức trong ngôn ngữ \textbf{M}. Chúng ta có thể click vào bất kỳ step nào để xem dữ liệu tại thời điểm đó, sửa đổi step, xóa step, hoặc chèn step mới.
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\linewidth]{images/power_query_editor_interface.png}
+\begin{figurecaptionmodern}
+    \capfig{Giao diện Power Query Editor. Ribbon ở trên, Queries bên trái, Data Preview ở giữa, và Applied Steps bên phải.}
+    \label{fig:pq-editor}
+\end{figurecaptionmodern}
+\end{figure}
+
+\begin{guidelinebox}{Mẹo \faLightbulb}
+    Nên bật \textbf{Formula Bar} (vào tab View $\rightarrow$ tick Formula Bar) để xem công thức M phía sau mỗi step. Ngoài ra, chuột phải vào step $\rightarrow$ \textbf{Properties} để đổi tên step cho dễ hiểu hơn, ví dụ đổi ``Changed Type'' thành ``Sửa kiểu dữ liệu cột Amount''.
+\end{guidelinebox}
+
+\noindent
+Một tính năng rất hữu ích khác là \textbf{Data Profiling}, giúp chúng ta ``chẩn đoán'' chất lượng dữ liệu trước khi bắt tay cleaning. Để bật: vào tab \textbf{View} $\rightarrow$ tick chọn:
+
+\begin{itemize}
+    \item \textbf{Column Quality:} Hiển thị thanh màu ở đầu mỗi cột, cho biết \textbf{\% Valid}, \textbf{\% Error}, và \textbf{\% Empty}.
+    \item \textbf{Column Distribution:} Biểu đồ nhỏ cho thấy phân bố giá trị: bao nhiêu giá trị \textbf{distinct} và bao nhiêu giá trị \textbf{unique}.
+    \item \textbf{Column Profile:} Thống kê chi tiết cho cột đang chọn: min, max, count, null count...
+\end{itemize}
+
+\begin{notebox}
+    Mặc định, Data Profiling chỉ phân tích \textbf{1000 dòng đầu}. Để phân tích toàn bộ dataset, click vào dòng trạng thái phía dưới cửa sổ và chọn \textbf{``Column profiling based on entire data set''}.
+\end{notebox}
+
+\begin{guidelinebox}{Mẹo nâng cao: Hàm \texttt{Table.Profile}}
+    Theo cuốn \textit{Collect, Combine, and Transform Data Using Power Query}: M language còn có hàm \texttt{Table.Profile}, được tác giả gọi là ``viên ngọc ẩn''. Hàm này trả về bảng chứa thống kê chi tiết cho mỗi cột: Min, Max, Average, Standard Deviation, Count, Null Count, và Distinct Count.
+\end{guidelinebox}
+
+% --- II.B ---
+\subsection{Chuẩn hóa Text: Giải quyết Biến thể dữ liệu}
+
+\noindent
+Một trong những vấn đề phổ biến nhất khi làm việc với dữ liệu thực tế là \textbf{biến thể} (\textbf{variations}), tức cùng một giá trị nhưng được ghi theo nhiều cách khác nhau. Ví dụ, trong bảng khách hàng, cột ``City'' có thể chứa:
+
+\begin{center}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabularx}{0.7\linewidth}{l X}
+\toprule
+\textbf{Giá trị trong cột City} & \textbf{Ý nghĩa thực} \\
+\midrule
+Hà Nội & Thành phố Hà Nội \\
+Ha Noi & Cũng là Hà Nội (không dấu) \\
+HN & Viết tắt Hà Nội \\
+hà nội & Hà Nội nhưng viết thường \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\noindent
+Khi tạo biểu đồ theo thành phố, Power BI sẽ coi đây là \textbf{4 thành phố khác nhau}, dẫn đến kết quả phân tích sai hoàn toàn.
+
+\noindent
+\textbf{Bước 1: Replace Values}
+
+\noindent
+Chọn cột City trong Data Preview, sau đó vào \textbf{Home $\rightarrow$ Replace Values}. Hộp thoại cho phép chúng ta thay thế từng giá trị:
+
+\begin{itemize}
+    \item Value to Find: \texttt{Ha Noi} $\rightarrow$ Replace With: \texttt{Hà Nội}
+    \item Value to Find: \texttt{HN} $\rightarrow$ Replace With: \texttt{Hà Nội}
+\end{itemize}
+
+\begin{notebox}
+    Khi Replace Values, hãy mở rộng \textbf{Advanced Options} và tick \textbf{Match Entire Cell Contents} nếu chỉ muốn thay thế khi toàn bộ ô khớp. Không tick tùy chọn này, Power Query sẽ thay thế một phần. Ví dụ, thay ``HN'' có thể vô tình ảnh hưởng tới giá trị ``JOHN'' (chứa HN).
+\end{notebox}
+
+\noindent
+\textbf{Bước 2: Trim và Clean}
+
+\noindent
+Ngoài biến thể tên gọi, dữ liệu text thường có \textbf{khoảng trắng thừa} ở đầu hoặc cuối chuỗi. Để xử lý:
+
+\begin{itemize}
+    \item Chọn cột City $\rightarrow$ tab \textbf{Transform $\rightarrow$ Format $\rightarrow$ Trim} để xóa khoảng trắng đầu/cuối
+    \item Khi cần, dùng \textbf{Clean} để xóa các ký tự ẩn không in được
+\end{itemize}
+
+\noindent
+\textbf{Bước 3: Thống nhất kiểu chữ}
+
+\noindent
+Nếu dữ liệu có lẫn chữ hoa/thường, chúng ta có thể dùng \textbf{Capitalize Each Word}, \textbf{UPPERCASE}, hoặc \textbf{lowercase}. Đường dẫn: chọn cột $\rightarrow$ tab \textbf{Transform $\rightarrow$ Format} $\rightarrow$ chọn kiểu chữ mong muốn.
+
+\begin{notebox}
+    \textbf{Power Query phân biệt hoa/thường (case-sensitive).} Theo cuốn \textit{Collect, Combine, and Transform Data Using Power Query}: Power Query \textbf{luôn phân biệt chữ hoa/chữ thường}, trong khi Data Model của Power BI thì không. Nếu cột key có giá trị \texttt{"Stock\_1"} và \texttt{"STOCK\_1"}, Power Query coi đây là 2 giá trị khác nhau, nhưng Data Model coi là trùng, dẫn đến lỗi khi load dữ liệu. Vì vậy, luôn chuẩn hóa case \textbf{trước} khi Remove Duplicates hoặc tạo Relationship.
+\end{notebox}
+
+\begin{guidelinebox}{Lọc không phân biệt hoa/thường}
+    Mặc định, khi dùng Text Filters $\rightarrow$ Contains để lọc ``Mountain'', Power Query sẽ bỏ qua các giá trị ``mountain'' (chữ thường). Để lọc không phân biệt, sửa công thức M trong Formula Bar: thêm \texttt{Comparer.OrdinalIgnoreCase} làm tham số thứ ba cho hàm \texttt{Text.Contains}:
+
+    \begin{lstlisting}[language=M]
+// Truoc: phan biet hoa/thuong
+each Text.Contains([Product], "Mountain")
+// Sau: khong phan biet
+each Text.Contains([Product], "Mountain",
+     Comparer.OrdinalIgnoreCase)
+    \end{lstlisting}
+\end{guidelinebox}
+
+% --- II.C ---
+\subsection{Quản lý Rows và Columns}
+
+\noindent
+Dữ liệu import thường chứa những dòng và cột không cần thiết cho phân tích.
+
+\noindent
+\textbf{Xóa dòng thừa (Remove Rows):} Trong tab \textbf{Home}, nhóm \textbf{Reduce Rows} có: Remove Top Rows, Remove Bottom Rows, Remove Blank Rows, Remove Duplicates, Remove Errors.
+
+\noindent
+\textbf{Xóa/giữ cột:}
+
+\begin{itemize}
+    \item \textbf{Remove Columns:} Chọn các cột muốn xóa $\rightarrow$ chuột phải $\rightarrow$ Remove Columns.
+    \item \textbf{Choose Columns:} Vào Home $\rightarrow$ Choose Columns $\rightarrow$ tick chọn các cột muốn \textbf{giữ lại}.
+\end{itemize}
+
+\begin{notebox}
+    \textbf{Remove Columns có rủi ro ẩn.} Theo cuốn \textit{Collect, Combine, and Transform Data Using Power Query}: mỗi lần dùng Remove Columns, Power Query \textbf{hardcode tên cột} vào công thức M. Nếu nguồn dữ liệu xóa hoặc đổi tên cột đó, query sẽ fail khi refresh. \textbf{Choose Columns an toàn hơn}: nó chỉ giữ các cột được chọn, tự động bỏ qua cột mới hoặc cột bị xóa từ nguồn.
+\end{notebox}
+
+\noindent
+\textbf{Split Column và Merge Columns:} Đôi khi cần tách hoặc gộp cột. Split Column tách 1 cột thành nhiều cột dựa trên ký tự phân cách. Merge Columns gộp nhiều cột thành 1 cột.
+
+\begin{notebox}
+    \textbf{Cạm bẫy Split Column: chọn Rows thay vì Columns.} Khi tách cột chứa nhiều giá trị phân cách bằng dấu phẩy, tùy chọn mặc định \textbf{Split into Columns} sẽ hardcode số cột. Nếu dữ liệu tương lai có nhiều giá trị hơn, các giá trị vượt quá sẽ biến mất, mất dữ liệu mà không báo lỗi! \textbf{Cách an toàn:} mở \textbf{Advanced Options} $\rightarrow$ chọn \textbf{Split into Rows}.
+\end{notebox}
+
+\begin{notebox}
+    \textbf{Cạm bẫy kéo thả cột (Column Reordering).} Power Query sinh ra hàm \texttt{Table.ReorderColumns} và hardcode tên tất cả các cột. Nếu bất kỳ cột nào bị đổi tên hoặc xóa, query sẽ lỗi khi refresh.
+\end{notebox}
+
+\begin{conceptbox}{Append Queries vs Merge Queries}
+    Hai phép toán cốt lõi để kết hợp dữ liệu trong Power Query:
+    \begin{itemize}
+        \item \textbf{Append Queries:} Xếp chồng dữ liệu \textbf{theo chiều dọc} (thêm dòng). Nên dùng \textbf{Append Queries as New} để tạo query mới.
+        \item \textbf{Merge Queries:} Nối dữ liệu \textbf{theo chiều ngang} (thêm cột) dựa trên cột key khớp. Tương tự VLOOKUP trong Excel nhưng mạnh hơn, hỗ trợ nhiều loại Join.
+    \end{itemize}
+    Đây là chủ đề nâng cao, sẽ học chi tiết ở các bài sau.
+\end{conceptbox}
+
+% --- II.D ---
+\subsection{Sửa Data Types: ``Vấn đề nhỏ, hậu quả lớn''}
+
+\noindent
+Mỗi cột trong Power BI đều có một \textbf{data type} xác định cách Power BI hiểu và xử lý giá trị. Sai data type là một trong những lỗi phổ biến nhất và gây hậu quả nghiêm trọng nhất.
+
+\noindent
+\textbf{Các data types thường gặp:}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabularx}{\linewidth}{l c X l}
+\toprule
+\textbf{Data Type} & \textbf{Icon} & \textbf{Khi nào dùng} & \textbf{Ví dụ} \\
+\midrule
+\textbf{Whole Number} & 123 & Số nguyên & OrderID, Quantity \\
+\textbf{Decimal Number} & 1.2 & Số thực, có phần thập phân & UnitPrice \\
+\textbf{Currency} & \$ & Giá trị tiền tệ & Amount, Revenue \\
+\textbf{Percentage} & \% & Giá trị phần trăm & DiscountRate \\
+\textbf{Date} & \faIcon{calendar} & Ngày (không có giờ) & OrderDate \\
+\textbf{Date/Time} & \faIcon{clock} & Ngày + giờ & CreatedAt \\
+\textbf{Text} & ABC & Chuỗi ký tự & ProductName \\
+\textbf{True/False} & \faCheck/\faTimes & Giá trị logic & IsActive \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\begin{conceptbox}{Currency vs Decimal Number}
+    Cả hai đều lưu số có phần thập phân, nhưng \textbf{Currency} luôn giữ đúng \textbf{4 chữ số thập phân} với độ chính xác cao (fixed decimal). Khi làm việc với tiền tệ, luôn dùng Currency thay vì Decimal để tránh sai số làm tròn.
+\end{conceptbox}
+
+\begin{notebox}
+    \textbf{Cạm bẫy ``Changed Type'' tự động.} Khi import dữ liệu, Power Query tự động thêm một step ``Changed Type'' vào Applied Steps. Step này hardcode toàn bộ tên cột. Nếu nguồn dữ liệu đổi tên hoặc xóa bất kỳ cột nào, query sẽ fail khi refresh. Đây là nguyên nhân \#1 gây lỗi refresh.
+
+    \textbf{Cách xử lý:} Xóa step Changed Type tự động $\rightarrow$ chỉ đổi data type thủ công cho những cột cần thiết $\rightarrow$ và đổi càng muộn càng tốt (``Better late than never'', tức Muộn còn hơn không).
+
+    \textbf{Tắt hẳn auto-detect:} Vào \textbf{File $\rightarrow$ Options and Settings $\rightarrow$ Options} $\rightarrow$ chọn \textbf{Current File} $\rightarrow$ bỏ tick \textbf{``Automatically Detect Column Types and Headers for Unstructured Sources''}.
+\end{notebox}
+
+\begin{notebox}
+    \textbf{Locale khác nhau có thể gây lỗi Date.} Khi đổi cột Text sang Date, Power Query dùng locale mặc định. Nơi dùng ``MM/DD/YYYY'' (Mỹ) sẽ khác ``DD/MM/YYYY'' (Anh). Cần chỉ định locale rõ ràng khi đổi type.
+\end{notebox}
+
+\begin{guidelinebox}{Replace Errors khi đổi data type}
+    Khi đổi cột từ Text sang Number mà có giá trị không chuyển được (VD: chữ ``N/A''), Power Query tạo Error. Để xử lý: chọn cột $\rightarrow$ tab \textbf{Transform $\rightarrow$ Replace Values $\rightarrow$ Replace Errors} $\rightarrow$ nhập \texttt{null}.
+\end{guidelinebox}
+
+\noindent
+Sau khi hoàn tất, nhấn \textbf{Home $\rightarrow$ Close \& Apply} để đưa dữ liệu đã làm sạch trở lại Power BI Desktop. Các bước transform sẽ được lưu lại và \textbf{tự động chạy lại} mỗi khi chúng ta refresh data.
+
+% --- II.E ---
+\subsection{Bẫy lọc ``nguy hiểm'' (Dangerous Filtering)}
+
+\noindent
+Khi dùng bộ lọc trong Power Query, nhiều bạn hay click vào filter control rồi \textbf{bỏ tick} giá trị muốn loại. Cách này tiện nhưng có thể gây ra lỗi nghiêm trọng.
+
+\noindent
+\textbf{Vấn đề:} Power Query tạo điều kiện dương, liệt kê cụ thể các giá trị được giữ lại. Giá trị mới trong tương lai tự động bị lọc ra!
+
+\begin{lstlisting}[language=M]
+// Nguy hiem: chi giu 5 gia tri cu the
+= Table.SelectRows(... each [Color] = "Xanh"
+    or [Color] = "Do" or ...)
+\end{lstlisting}
+
+\noindent
+\textbf{Cách an toàn:} Dùng \textbf{Text Filters $\rightarrow$ Does Not Equal} $\rightarrow$ nhập giá trị muốn loại. Power Query sẽ tạo điều kiện âm:
+
+\begin{lstlisting}[language=M]
+// An toan: loai tru dung gia tri khong muon
+= Table.SelectRows(... each [Color] <> "Den")
+\end{lstlisting}
+
+% ============================================================
+\newpage
+\section{Dimensional Modeling: Star Schema}
+\label{section:star-schema}
+
+\subsection{Tại sao cần tổ chức dữ liệu?}
+
+\noindent
+Sau khi làm sạch, bước tiếp theo là \textbf{tổ chức} dữ liệu theo một cấu trúc hợp lý. Nhiều bạn khi mới bắt đầu thường để tất cả dữ liệu trong \textbf{một bảng duy nhất} (flat table). Cách này gây ra nhiều vấn đề: dữ liệu lặp lại, file phình to, khó bảo trì, hiệu năng kém.
+
+\noindent
+Giải pháp là \textbf{Star Schema} (\textbf{Lược đồ hình sao}), một cách tổ chức dữ liệu thành nhiều bảng nhỏ, mỗi bảng có một vai trò rõ ràng, liên kết với nhau qua key columns.
+
+\subsection{Fact Table vs Dimension Table}
+
+\noindent
+Star Schema gồm 2 loại bảng chính:
+
+\noindent
+\textbf{Fact Table} (\textbf{Bảng dữ kiện}) là bảng trung tâm, chứa dữ liệu giao dịch. Mỗi dòng tương ứng với một giao dịch cụ thể. Bảng này chứa chủ yếu là số liệu (measures).
+
+\noindent
+\textbf{Dimension Table} (\textbf{Bảng chiều}) là các bảng xung quanh, chứa thông tin mô tả, trả lời các câu hỏi ``ai?'', ``cái gì?'', ``ở đâu?'', ``khi nào?''.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabularx}{\linewidth}{l X X}
+\toprule
+\textbf{Đặc điểm} & \textbf{Fact Table} & \textbf{Dimension Table} \\
+\midrule
+\textbf{Chứa} & Số liệu (Quantity, Amount) & Mô tả (ProductName, City) \\
+\textbf{Số dòng} & Rất nhiều (hàng nghìn $\rightarrow$ triệu) & Ít hơn (hàng chục $\rightarrow$ trăm) \\
+\textbf{Vai trò} & Đo lường, tổng hợp & Lọc, nhóm, phân loại \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\begin{conceptbox}{Granularity (Mức chi tiết)}
+    \textbf{Granularity} nói đến mức chi tiết mà mỗi dòng trong Fact table thể hiện. Ví dụ: mỗi dòng là 1 đơn hàng (order-level) hay 1 sản phẩm trong đơn hàng (line item-level)?
+
+    Theo \textit{PBI Data Analyst Certification Guide}: \textit{``Remember the grain of your report; you can't report on anything lower than your grain.''} Nếu Fact table lưu theo tháng, bạn không thể drill-down xuống từng ngày.
+\end{conceptbox}
+
+\subsection{Thiết kế Star Schema cho dataset mẫu}
+
+\noindent
+Trong thực tế, có 2 cách phổ biến:
+
+\begin{itemize}
+    \item \textbf{Cách 1 (khuyến khích cho người mới):} Chuẩn bị sẵn trong Excel, mỗi sheet là một bảng rồi import tất cả vào Power BI.
+    \item \textbf{Cách 2 (nâng cao):} Import 1 flat table, dùng \textbf{Reference} để tạo bản phân nhánh trong Power Query.
+\end{itemize}
+
+\begin{conceptbox}{Reference Query vs Duplicate Query}
+    Theo cuốn \textit{Collect, Combine, and Transform Data Using Power Query}: \textbf{Reference} tạo query mới phân nhánh từ kết quả cuối của query gốc. Ưu điểm: chỉ đọc file nguồn 1 lần.
+
+    \textbf{Reference vs Duplicate:} Khác với Reference, \textbf{Duplicate} tạo bản sao độc lập hoàn toàn, không kế thừa bất kỳ thay đổi nào.
+\end{conceptbox}
+
+\noindent
+Bảng \texttt{Dim\_Date} thường không có sẵn trong file Excel gốc. Có thể tạo bằng DAX:
+
+\begin{lstlisting}[language=DAX]
+Dim_Date = CALENDARAUTO()
+Year = YEAR(Dim_Date[Date])
+Quarter = "Q" & QUARTER(Dim_Date[Date])
+Month = MONTH(Dim_Date[Date])
+MonthName = FORMAT(Dim_Date[Date], "MMMM")
+DayOfWeek = FORMAT(Dim_Date[Date], "dddd")
+\end{lstlisting}
+
+\begin{guidelinebox}{Ẩn key columns trong Fact table}
+    Sau khi tạo relationships, nên ẩn các cột key (ProductID, CustomerID) trong \texttt{Fact\_Sales} khỏi Report View. Cách làm: chuột phải cột $\rightarrow$ \textbf{Hide in report view}. Lý do: người dùng report nên lọc bằng tên mô tả từ Dimension table, không phải bằng mã số.
+\end{guidelinebox}
+
+% ============================================================
+\newpage
+\section{Establishing Data Relationships}
+\label{section:relationships}
+
+\subsection{Relationship là gì?}
+
+\noindent
+Sau khi đã có các bảng Fact và Dimension, chúng ta cần nói cho Power BI biết chúng liên quan đến nhau như thế nào. Đây chính là bước tạo \textbf{Relationships}.
+
+\noindent
+Mỗi relationship có 2 thuộc tính quan trọng:
+
+\noindent
+\textbf{Cardinality}: xác định mỗi dòng bên này liên kết với bao nhiêu dòng bên kia:
+
+\begin{center}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabularx}{\linewidth}{l X l}
+\toprule
+\textbf{Kiểu} & \textbf{Ý nghĩa} & \textbf{Ví dụ} \\
+\midrule
+\textbf{One-to-Many (1:$\infty$)} & 1 dòng Dim $\rightarrow$ nhiều dòng Fact & 1 sản phẩm $\rightarrow$ nhiều đơn hàng \\
+\textbf{One-to-One (1:1)} & 1 dòng $\leftrightarrow$ 1 dòng & Ít gặp \\
+\textbf{Many-to-Many ($\infty$:$\infty$)} & Nhiều $\leftrightarrow$ nhiều & Cần cẩn thận \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\noindent
+\textbf{Cross-filter Direction} (Hướng lọc chéo): xác định bộ lọc truyền theo hướng nào. \textbf{Single} (Dim $\rightarrow$ Fact) là mặc định và nên giữ nguyên.
+
+\begin{notebox}
+    \textbf{Cẩn thận với Both direction.} Đặt tất cả relationships sang Both có thể gây giảm hiệu năng, tạo sự mơ hồ trong model, và thậm chí gây circular dependency.
+\end{notebox}
+
+\begin{conceptbox}{Filter Propagation (Lan truyền bộ lọc)}
+    Khi người dùng chọn một Slicer (ví dụ: Region = ``Bắc''), bộ lọc sẽ truyền từ \texttt{Dim\_Customer} sang \texttt{Fact\_Sales} qua relationship. Đây là cơ chế cốt lõi giúp các bảng ``nói chuyện'' với nhau.
+\end{conceptbox}
+
+\subsection{Active vs Inactive Relationships}
+
+\noindent
+Hai bảng có thể có nhiều relationship, nhưng chỉ 1 relationship được active tại một thời điểm. Tình huống phổ biến: \textbf{giả sử} bảng \texttt{Fact\_Sales} có thêm cột \texttt{ShipDate}. Khi muốn tính theo \texttt{ShipDate}, dùng hàm \textbf{USERELATIONSHIP}:
+
+\begin{lstlisting}[language=DAX]
+Total Shipped =
+    CALCULATE(
+        SUM(Fact_Sales[Amount]),
+        USERELATIONSHIP(Dim_Date[Date],
+                        Fact_Sales[ShipDate])
+    )
+\end{lstlisting}
+
+\noindent
+Đây chính là kỹ thuật \textbf{Role-playing Dimension} (Bảng chiều đa vai trò), trong đó một Dimension table ``đóng nhiều vai'' khác nhau.
+
+% ============================================================
+\newpage
+\section{Introduction to DAX}
+\label{section:dax}
+
+\subsection{DAX là gì?}
+
+\noindent
+\textbf{DAX} (\textbf{Data Analysis Expressions}) là ngôn ngữ công thức trong Power BI. DAX mạnh hơn Excel ở một điểm quan trọng: nó hiểu \textbf{Filter Context} (ngữ cảnh lọc).
+
+\noindent
+Trong DAX, có 2 loại phép tính chính:
+
+\begin{center}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabularx}{\linewidth}{l X X}
+\toprule
+& \textbf{Measure} & \textbf{Calculated Column} \\
+\midrule
+\textbf{Tính khi nào} & Khi visual render (động) & Khi refresh data (tĩnh) \\
+\textbf{Thay đổi theo filter} & Có & Không \\
+\textbf{Khi nào dùng} & Tổng hợp: SUM, AVG & Row-level: phân loại, ghép text \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\subsection{Tạo Measure đầu tiên: Total Sales}
+
+\noindent
+Bắt đầu với measure đơn giản nhất:
+
+\begin{lstlisting}[language=DAX]
+Total Sales = SUM(Fact_Sales[Amount])
+\end{lstlisting}
+
+\noindent
+Kéo \texttt{Total Sales} vào một \textbf{Card visual} để hiển thị tổng doanh thu. Khi thêm \textbf{Slicer} với Region, giá trị tự động thay đổi. Đây chính là Filter Context đang hoạt động.
+
+\begin{conceptbox}{Filter Context (Ngữ cảnh lọc)}
+    \textbf{Filter Context} là tập hợp tất cả các bộ lọc đang tác động lên một measure tại thời điểm tính toán. Bộ lọc có thể đến từ Slicer, Row/Column trong visual, hoặc Page/Report level filter. Mỗi ``ô'' trong table visual có filter context riêng.
+\end{conceptbox}
+
+\subsection{Các hàm DAX cơ bản}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabularx}{\linewidth}{l l X}
+\toprule
+\textbf{Hàm} & \textbf{Kết quả} & \textbf{Ví dụ} \\
+\midrule
+\textbf{SUM} & Tổng & \lstinline[language=DAX]{SUM(Fact_Sales[Amount])} \\
+\textbf{AVERAGE} & Trung bình & \lstinline[language=DAX]{AVERAGE(Fact_Sales[UnitPrice])} \\
+\textbf{COUNTROWS} & Đếm dòng & \lstinline[language=DAX]{COUNTROWS(Fact_Sales)} \\
+\textbf{DISTINCTCOUNT} & Đếm không trùng & \lstinline[language=DAX]{DISTINCTCOUNT(Fact_Sales[CustomerID])} \\
+\textbf{MIN / MAX} & Nhỏ/lớn nhất & \lstinline[language=DAX]{MIN(Fact_Sales[UnitPrice])} \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\subsection{CALCULATE: ``Chìa khóa vạn năng'' của DAX}
+
+\noindent
+Hàm \textbf{CALCULATE} cho phép thêm, ghi đè, hoặc thay đổi filter context trước khi tính toán:
+
+\begin{lstlisting}[language=DAX]
+Sales 2024 = CALCULATE(
+    SUM(Fact_Sales[Amount]),
+    Dim_Date[Year] = 2024)
+
+Sales North = CALCULATE(
+    SUM(Fact_Sales[Amount]),
+    Dim_Customer[Region] = "Bac")
+\end{lstlisting}
+
+\subsection{Biến VAR --- Viết DAX sạch}
+
+\begin{lstlisting}[language=DAX]
+Avg Revenue Per Unit =
+    VAR TotalRevenue = SUM(Fact_Sales[Amount])
+    VAR TotalQty = SUM(Fact_Sales[Quantity])
+    RETURN
+        DIVIDE(TotalRevenue, TotalQty, 0)
+\end{lstlisting}
+
+\noindent
+Hàm \texttt{DIVIDE} được dùng thay vì \texttt{/} để tránh lỗi chia cho 0 (tham số thứ 3 là giá trị trả về khi mẫu bằng 0).
+
+\subsection{Iterator Functions: Hàm lặp SUMX}
+
+\noindent
+Các hàm SUM, AVERAGE, COUNT chỉ nhận 1 cột. Nhưng nếu cần tính \textbf{Quantity $\times$ UnitPrice} cho từng dòng rồi cộng tổng:
+
+\begin{lstlisting}[language=DAX]
+Gross Revenue = SUMX(Fact_Sales,
+    Fact_Sales[Quantity] * Fact_Sales[UnitPrice])
+\end{lstlisting}
+
+\begin{notebox}
+    SUMX mạnh nhưng \textbf{tốn tài nguyên hơn SUM} vì phải tính từng dòng. Chỉ dùng khi cần tính toán đa cột.
+\end{notebox}
+
+% ============================================================
+\newpage
+\section{Tổng kết}
+\label{section:summary}
+
+\noindent
+Trong Lesson 2, chúng ta đã đi qua toàn bộ quy trình chuẩn bị dữ liệu trong Power BI:
+
+\begin{center}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabularx}{\linewidth}{l l X}
+\toprule
+\textbf{Bước} & \textbf{Công cụ} & \textbf{Việc đã làm} \\
+\midrule
+\textbf{1. Clean} & Power Query & Chuẩn hóa text, xóa dòng/cột thừa, sửa data types, data profiling \\
+\textbf{2. Model} & Star Schema & Tách dữ liệu thành Fact table + Dimension tables \\
+\textbf{3. Relate} & Model View & Tạo relationships (One-to-Many), Active/Inactive \\
+\textbf{4. Calculate} & DAX & Measures: SUM, AVERAGE, COUNT, CALCULATE, VAR, SUMX \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\noindent
+\textbf{Checklist kiểm tra Data Model:}
+
+\begin{itemize}
+    \item[$\square$] Tất cả các cột đã có data type đúng?
+    \item[$\square$] Dữ liệu text đã được chuẩn hóa (không còn biến thể, khoảng trắng thừa)?
+    \item[$\square$] Đã tách thành Fact + Dimension tables theo Star Schema?
+    \item[$\square$] Tất cả relationships đã được tạo đúng trong Model View?
+    \item[$\square$] Cardinality đều là One-to-Many (Dim $\rightarrow$ Fact)?
+    \item[$\square$] Cross-filter direction đều là Single?
+    \item[$\square$] Các cột key trong Fact table đã được ẩn khỏi Report View?
+    \item[$\square$] Đã tạo ít nhất 1 measure và test thử với filter?
+\end{itemize}
+
+\noindent
+Ở Lesson 3, chúng ta sẽ sử dụng model này để xây dựng \textbf{report tương tác} với Slicers, Drill-down, Drill-through, biến dữ liệu khô khan thành insight có giá trị!
+
+% ============================================================
+\newpage
+\section{Tài liệu tham khảo}
+\label{section:references}
+\nocite{*}
+\vspace{-3.2em}
+\printbibliography
+
+% ============================================================
+\newpage
+\begin{appendices}
+\section{Nội dung Phụ lục}
+\begin{enumerate}
+    \item \textbf{Datasets:} Các file dataset được đề cập trong bài có thể được tải tại \href{https://aivietnam.edu.vn/}{đây}.
+    \item \textbf{Hint:} Các file code gợi ý có thể được tải tại \href{https://aivietnam.edu.vn/}{đây}.
+    \item \textbf{Solution:} Lời giải chi tiết có thể được tải tại \href{https://aivietnam.edu.vn/}{đây}.
+\end{enumerate}
+\end{appendices}
+
+\end{document}

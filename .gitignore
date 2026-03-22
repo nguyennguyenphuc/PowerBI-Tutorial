@@ -1,0 +1,46 @@
+# === LaTeX ===
+*.aux
+*.log
+*.out
+*.toc
+*.lof
+*.lot
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.synctex(busy)
+*.bbl
+*.bcf
+*.blg
+*.run.xml
+*.nav
+*.snm
+*.vrb
+*.idx
+*.ilg
+*.ind
+*.ist
+*.xdv
+
+# === Power BI ===
+*.pbix
+*.pbit
+
+# === OS ===
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# === Editor ===
+.vscode/
+*.swp
+*.swo
+*~
+
+# === Python ===
+__pycache__/
+*.pyc
+.env
+
+# === Gemini / Agent ===
+.gemini/
